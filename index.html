@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Promise Day 🤍</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;}
+
+body{
+    margin:0;
+    overflow:hidden;
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#ffe9e3,#ffcfc4);
+    color:#5e1f2f;
+    transition:background 1s ease;
+}
+
+/* DIM EFFECT */
+.dimmed{
+    background:linear-gradient(135deg,#e8c7c0,#dba39a);
+}
+
+/* PAGE SYSTEM */
+.page{
+    position:absolute;
+    inset:0;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+}
+.active{display:flex;}
+
+h1{
+    font-family:'Cormorant Garamond',serif;
+    font-size:2em;
+    margin-bottom:10px;
+}
+
+.royal-name{
+    font-family:'Cormorant Garamond',serif;
+    font-size:1.4em;
+    margin-bottom:15px;
+}
+
+.text{
+    font-size:0.95em;
+    line-height:1.6;
+    max-width:600px;
+    margin:auto;
+}
+
+/* BUTTON */
+button{
+    margin-top:20px;
+    padding:10px 26px;
+    border:none;
+    border-radius:40px;
+    background:linear-gradient(135deg,#d66a6a,#b84c65);
+    color:white;
+    font-size:14px;
+    cursor:pointer;
+    transition:.3s;
+}
+button:hover{transform:scale(1.05);}
+
+/* HEARTBEAT BUTTON */
+.heartbeat{
+    animation:heartbeat 1.6s infinite;
+}
+@keyframes heartbeat{
+    0%{transform:scale(1);}
+    25%{transform:scale(1.08);}
+    40%{transform:scale(1);}
+    60%{transform:scale(1.08);}
+    100%{transform:scale(1);}
+}
+
+/* FLOATING EMOJIS */
+.float{
+    position:absolute;
+    animation:float linear infinite;
+    opacity:.7;
+    pointer-events:none;
+}
+@keyframes float{
+    0%{transform:translateY(110vh);}
+    100%{transform:translateY(-10vh);}
+}
+
+/* GIFT */
+.gift-box{
+    font-size:70px;
+    cursor:pointer;
+    transition:.3s;
+}
+.gift-box:hover{transform:scale(1.1);}
+
+/* ENHANCED SPARKLE */
+.sparkle{
+    animation:sparkle 1s infinite alternate;
+}
+@keyframes sparkle{
+    from{
+        filter:drop-shadow(0 0 10px #ff8fa3)
+               drop-shadow(0 0 20px #ff4d6d);
+    }
+    to{
+        filter:drop-shadow(0 0 25px #ff4d6d)
+               drop-shadow(0 0 45px #ff1e56);
+    }
+}
+
+/* PROMISE LIST */
+.promise{
+    font-size:0.95em;
+    margin:8px 0;
+    opacity:0;
+    transform:translateY(15px);
+    transition:.5s;
+}
+.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* FINAL PAGE */
+.final-page{
+    font-size:0.95em;
+    line-height:1.7;
+    max-width:650px;
+}
+
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page active">
+    <div>
+        <h1>Happy Promise Day 🤍</h1>
+        <div class="royal-name">Ardhangini / Bayko Saheb 💖</div>
+        <div class="text">
+            Today I bring promises not just to say…  
+            but to truly live every single day 💞
+        </div>
+        <button onclick="showPage(2)">Open Your Promise Box 🎁</button>
+    </div>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page">
+    <div>
+        <h1>Your Promise Box 🎁</h1>
+        <div class="royal-name">For My Bayko Saheb 🤍</div>
+
+        <div class="gift-box" onclick="revealPromise()">🎁</div>
+        <div style="font-size:0.8em; margin-top:6px;">Click the gift to reveal a promise ✨</div>
+
+        <div id="promiseContainer" style="margin-top:15px;"></div>
+
+        <div id="vowBtn" style="display:none;">
+            <button class="heartbeat" onclick="showPage(3)">
+                💖 My Eternal Vow 💖
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="page">
+    <div class="final-page">
+        <h1>My Eternal Vow 💍</h1>
+        <div class="royal-name">My Ardhangini 🤍</div>
+
+        I vow to stand beside you in every season 🌸☀️🌧️❄️  
+        To protect your smile 😊  
+        To guard your tears 🤍  
+        To hold your hand tighter in storms 🌧️💞  
+
+        I vow to respect you deeply,  
+        love you gently,  
+        care for you endlessly 💖✨  
+
+        You are my peace 🕊️  
+        my strength 💪  
+        my home 🏡  
+        my forever decision 💍  
+
+        And I will keep choosing you —  
+        with honesty, loyalty, and all my heart 💓  
+        every single day of my life 🤍🌹✨💞💖
+    </div>
+</div>
+
+<script>
+
+/* PAGE SWITCH */
+function showPage(n){
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.getElementById('page'+n).classList.add('active');
+}
+
+/* FLOATING EMOJIS */
+const icons=['💍','🤍','🌸','✨','💞','🕊️'];
+function spawn(){
+    const s=document.createElement('div');
+    s.className='float';
+    s.style.left=Math.random()*100+'%';
+    s.style.fontSize=(18+Math.random()*20)+'px';
+    s.style.animationDuration=(6+Math.random()*6)+'s';
+    s.innerText=icons[Math.floor(Math.random()*icons.length)];
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),12000);
+}
+setInterval(spawn,700);
+
+/* PROMISE LOGIC */
+const promises=[
+"I promise to listen — even to your silence.",
+"I promise to protect your peace.",
+"I promise to stay patient on difficult days.",
+"I promise to grow with you, not away from you.",
+"I promise to respect you always.",
+"And I promise to choose you — every single day."
+];
+
+let index=0;
+
+function revealPromise(){
+    if(index>=promises.length) return;
+
+    const container=document.getElementById("promiseContainer");
+    const gift=document.querySelector(".gift-box");
+
+    gift.classList.add("sparkle");
+
+    const p=document.createElement("div");
+    p.className="promise";
+    p.innerText=promises[index];
+    container.appendChild(p);
+
+    setTimeout(()=>p.classList.add("show"),100);
+
+    index++;
+
+    if(index===promises.length){
+        document.body.classList.add("dimmed");
+        setTimeout(()=>{
+            document.getElementById("vowBtn").style.display="block";
+        },500);
+    }
+}
+
+</script>
+
+</body>
+</html>
